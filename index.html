@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRC PORTAL</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        body {
+            background: #080812;
+            color: #ffffff;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #6366f1;
+            margin-bottom: 16px;
+        }
+        h1 {
+            font-size: 42px;
+            margin-bottom: 16px;
+        }
+        .subtitle {
+            color: #a5a5b8;
+            font-size: 18px;
+        }
+        .search-box {
+            background: #111122;
+            padding: 32px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+        }
+        input {
+            width: 100%;
+            padding: 16px;
+            border-radius: 10px;
+            border: none;
+            font-size: 16px;
+            margin-bottom: 16px;
+        }
+        button {
+            width: 100%;
+            padding: 16px;
+            background: #6366f1;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #4f46e5;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+        .stat-card {
+            background: #111122;
+            padding: 24px;
+            border-radius: 14px;
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #6366f1;
+        }
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+        }
+        .card {
+            background: #111122;
+            padding: 28px;
+            border-radius: 14px;
+        }
+        .card h3 {
+            margin-bottom: 12px;
+            color: #ffffff;
+        }
+        .card p {
+            color: #a5a5b8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">🔍 SRC PORTAL</div>
+            <h1>Platform Trace Malaysia</h1>
+            <p class="subtitle">Semak individu sebelum berurusan. Carian pertama percuma.</p>
+        </header>
+
+        <div class="search-box">
+            <h2 style="margin-bottom:20px;">Mula Semakan</h2>
+            <input type="text" id="carian" placeholder="Taip nama / MyKad...">
+            <button onclick="mulaSemak()">SEMAK SEKARANG</button>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number">1,700+</div>
+                <p>Pengguna Berdaftar</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">2,300+</div>
+                <p>Carian Dijalankan</p>
+            </div>
+        </div>
+
+        <h2 style="margin-bottom:24px;">Apa Boleh Disemak</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>Carian Nama</h3>
+                <p>Cari individu dengan nama penuh.</p>
+            </div>
+            <div class="card">
+                <h3>Carian MyKad</h3>
+                <p>Semak 12 digit MyKad untuk nama, alamat & telefon.</p>
+            </div>
+            <div class="card">
+                <h3>Detail Profil</h3>
+                <p>Profil penuh semua data dalam satu fail.</p>
+            </div>
+            <div class="card">
+                <h3>Peta Hubungan</h3>
+                <p>Jejak hubungan kekeluargaan.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function mulaSemak() {
+            // Nanti tukar pautan ke Flask Kios ID awak!
+            alert("✅ Sediakan pautan Flask Kios ID dahulu!")
+        }
+    </script>
+</body>
+</html>
