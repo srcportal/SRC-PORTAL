@@ -1,158 +1,68 @@
 <!DOCTYPE html>
 <html lang="ms">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SRC PORTAL</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', sans-serif;
-        }
-        body {
-            background: #080812;
-            color: #ffffff;
-        }
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 40px 20px;
-        }
-        header {
-            text-align: center;
-            margin-bottom: 60px;
-        }
-        .logo {
-            font-size: 28px;
-            font-weight: bold;
-            color: #6366f1;
-            margin-bottom: 16px;
-        }
-        h1 {
-            font-size: 42px;
-            margin-bottom: 16px;
-        }
-        .subtitle {
-            color: #a5a5b8;
-            font-size: 18px;
-        }
-        .search-box {
-            background: #111122;
-            padding: 32px;
-            border-radius: 16px;
-            margin-bottom: 40px;
-        }
-        input {
-            width: 100%;
-            padding: 16px;
-            border-radius: 10px;
-            border: none;
-            font-size: 16px;
-            margin-bottom: 16px;
-        }
-        button {
-            width: 100%;
-            padding: 16px;
-            background: #6366f1;
-            color: white;
-            border: none;
-            border-radius: 10px;
-            font-size: 18px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-        button:hover {
-            background: #4f46e5;
-        }
-        .stats {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 24px;
-            margin-bottom: 40px;
-        }
-        .stat-card {
-            background: #111122;
-            padding: 24px;
-            border-radius: 14px;
-            text-align: center;
-        }
-        .stat-number {
-            font-size: 32px;
-            font-weight: bold;
-            color: #6366f1;
-        }
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 24px;
-        }
-        .card {
-            background: #111122;
-            padding: 28px;
-            border-radius: 14px;
-        }
-        .card h3 {
-            margin-bottom: 12px;
-            color: #ffffff;
-        }
-        .card p {
-            color: #a5a5b8;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080914">
+<title>SRC PORTAL — Platform Trace Malaysia</title>
+<style>
+:root{--bg:#080914;--panel:#101225;--panel2:#151831;--line:rgba(166,158,255,.15);--text:#f5f4ff;--muted:#a5a6c2;--purple:#9275ff;--cyan:#5fe3e2;--pink:#d77aff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% 5%,#25204b 0,transparent 36%),radial-gradient(ellipse at 0 45%,#101c38 0,transparent 32%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:10;background:rgba(8,9,20,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:10px}.brand img{height:42px;width:auto}.brand span{font-size:20px;font-weight:850;letter-spacing:-.7px;color:var(--text)}.brand b{color:var(--purple)}.links{display:flex;align-items:center;gap:25px;color:#c2c1d8;font-size:13px}.links a:hover{color:white}.navbtn,.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:11px;background:linear-gradient(120deg,#9478ff,#6a63ee);color:white;font-weight:750;font-size:13px;box-shadow:0 8px 28px #7865ff30;border:0;cursor:pointer}.navbtn{padding:10px 16px}.menu{display:none;background:none;border:1px solid var(--line);color:white;border-radius:9px;padding:8px 11px;font-size:19px}
+.hero{padding:105px 0 72px;text-align:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid #8171ff55;background:#8272ff12;border-radius:30px;color:#c9bfff;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}.dot{width:7px;height:7px;background:#70e8c0;border-radius:50%;box-shadow:0 0 12px #70e8c0}.hero h1{font-size:clamp(40px,7vw,70px);line-height:1.04;letter-spacing:-3.6px;max-width:850px;margin:25px auto 20px}.gradient{background:linear-gradient(100deg,#b8a5ff,#72e5e4);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{max-width:650px;margin:0 auto;color:var(--muted);font-size:16px;line-height:1.8}.actions{display:flex;justify-content:center;gap:12px;margin-top:30px;flex-wrap:wrap}.btn.secondary{background:#ffffff08;border:1px solid var(--line);box-shadow:none;color:#e5e3ff}.stats{display:grid;grid-template-columns:repeat(3,1fr);max-width:700px;margin:65px auto 0;border:1px solid var(--line);background:#ffffff06;border-radius:17px;overflow:hidden}.stat{padding:23px 10px}.stat+.stat{border-left:1px solid var(--line)}.stat strong{display:block;font-size:25px;letter-spacing:-1px}.stat span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+section{padding:76px 0}.section-head{text-align:center;margin:0 auto 38px;max-width:650px}.kicker{color:#a997ff;font-size:11px;font-weight:850;letter-spacing:1.7px;text-transform:uppercase}.section-head h2{font-size:clamp(29px,4vw,43px);letter-spacing:-1.7px;margin:12px 0}.section-head p{color:var(--muted);line-height:1.7;margin:0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{border:1px solid var(--line);background:linear-gradient(145deg,#15172e,#0e1020);border-radius:18px;padding:25px;transition:.2s}.card:hover{transform:translateY(-4px);border-color:#8b78ff88}.ico{width:43px;height:43px;display:grid;place-items:center;border-radius:13px;background:#9275ff1c;color:#c5b8ff;font-size:20px}.card h3{margin:19px 0 8px;font-size:17px}.card p{color:var(--muted);font-size:13px;line-height:1.7;min-height:44px}.price{font-size:25px;font-weight:850;margin:18px 0}.price small{font-size:12px;color:var(--muted);font-weight:500}.card a{color:#b8a8ff;font-size:12px;font-weight:800}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.step{padding:25px;border-left:1px solid #8976ff66;background:linear-gradient(90deg,#8c78ff0c,transparent);border-radius:0 15px 15px 0}.num{font-size:12px;color:#9d8aff;font-weight:900;letter-spacing:1px}.step h3{margin:13px 0 8px}.step p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+.lookup{max-width:760px;margin:auto;border:1px solid #9c88ff44;border-radius:22px;padding:30px;background:linear-gradient(145deg,#171934,#0d1020);box-shadow:0 20px 70px #0005}.lookup h3{margin:0 0 8px;font-size:22px}.lookup p{margin:0 0 20px;color:var(--muted);font-size:13px;line-height:1.6}.searchrow{display:flex;gap:10px}.searchrow input{min-width:0;flex:1;background:#090b18;border:1px solid var(--line);border-radius:10px;padding:14px;color:white;outline:none}.searchrow input:focus{border-color:#a28fff}.notice{font-size:11px!important;margin-top:14px!important;color:#9294b2!important}.result{display:none;margin-top:17px;padding:14px;border:1px solid #62dfb555;background:#62dfb50c;border-radius:10px;color:#baf5df;font-size:13px;line-height:1.6}
+.faq{max-width:780px;margin:auto}.faq details{border-bottom:1px solid var(--line);padding:19px 3px}.faq summary{cursor:pointer;font-weight:750;font-size:14px;list-style:none}.faq summary:after{content:"+";float:right;color:#a997ff;font-size:19px}.faq details[open] summary:after{content:"−"}.faq p{color:var(--muted);font-size:13px;line-height:1.7;margin-bottom:0}
+.cta{padding:38px;text-align:center;border:1px solid var(--line);border-radius:22px;background:radial-gradient(ellipse at top,#40337c88,transparent 65%),#111329}.cta h2{font-size:30px;margin:0 0 10px}.cta p{color:var(--muted);font-size:13px;margin:0 0 22px}
+footer{border-top:1px solid var(--line);padding:35px 0;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footlinks{display:flex;gap:18px;flex-wrap:wrap}
+@media(max-width:800px){.links{display:none;position:absolute;top:76px;left:0;right:0;padding:20px;background:#0b0d1c;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.links.show{display:flex}.menu{display:block}.navbtn{margin-left:auto}.cards{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}.hero{padding-top:78px}.hero h1{letter-spacing:-2px}.stat strong{font-size:21px}}
+@media(max-width:540px){.wrap{width:min(100% - 28px,1120px)}.cards{grid-template-columns:1fr}.stats{margin-top:45px}.stat{padding:18px 5px}.stat strong{font-size:19px}.stat span{font-size:9px}.searchrow{flex-direction:column}.lookup{padding:22px}.cta{padding:28px 18px}section{padding:58px 0}}
+</style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <div class="logo">🔍 SRC PORTAL</div>
-            <h1>Platform Trace Malaysia</h1>
-            <p class="subtitle">Semak individu sebelum berurusan. Carian pertama percuma.</p>
-        </header>
-
-        <div class="search-box">
-            <h2 style="margin-bottom:20px;">Mula Semakan</h2>
-            <input type="text" id="carian" placeholder="Taip nama / MyKad...">
-            <button onclick="mulaSemak()">SEMAK SEKARANG</button>
-        </div>
-
-        <div class="stats">
-            <div class="stat-card">
-                <div class="stat-number">1,700+</div>
-                <p>Pengguna Berdaftar</p>
-            </div>
-            <div class="stat-card">
-                <div class="stat-number">2,300+</div>
-                <p>Carian Dijalankan</p>
-            </div>
-        </div>
-
-        <h2 style="margin-bottom:24px;">Apa Boleh Disemak</h2>
-        <div class="cards">
-            <div class="card">
-                <h3>Carian Nama</h3>
-                <p>Cari individu dengan nama penuh.</p>
-            </div>
-            <div class="card">
-                <h3>Carian MyKad</h3>
-                <p>Semak 12 digit MyKad untuk nama, alamat & telefon.</p>
-            </div>
-            <div class="card">
-                <h3>Detail Profil</h3>
-                <p>Profil penuh semua data dalam satu fail.</p>
-            </div>
-            <div class="card">
-                <h3>Peta Hubungan</h3>
-                <p>Jejak hubungan kekeluargaan.</p>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        function mulaSemak() {
-            // Nanti tukar pautan ke Flask Kios ID awak!
-            alert("✅ Sediakan pautan Flask Kios ID dahulu!")
-        }
-    </script>
+<header><div class="wrap nav">
+  <a class="brand" href="#">
+    <img src="logo.png" alt="SRC PORTAL">
+    <span>SRC<b>PORTAL</b></span>
+  </a>
+  <nav class="links" id="links"><a href="#home">Home</a><a href="#servis">Services</a><a href="#cara">How it works</a><a href="#semak">Semak</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+  <a class="navbtn" href="#semak">Semak Sekarang</a><button class="menu" onclick="document.getElementById('links').classList.toggle('show')" aria-label="Buka menu">☰</button>
+</div></header>
+<main>
+<section class="hero" id="home"><div class="wrap">
+  <div class="eyebrow"><span class="dot"></span> PLATFORM TRACE MALAYSIA</div>
+  <h1>Semak dahulu.<br><span class="gradient">Berurusan dengan yakin.</span></h1>
+  <p>Trace nama, MyKad dan maklumat sebelum berurusan. Carian pertama percuma.</p>
+  <div class="actions"><a class="btn" href="#semak">Mula Semakan ↗</a><a class="btn secondary" href="#servis">Lihat Harga</a></div>
+  <div class="stats"><div class="stat"><strong>1,700+</strong><span>Pengguna</span></div><div class="stat"><strong>2,300+</strong><span>Carian</span></div><div class="stat"><strong>RM 5</strong><span>Mula Semakan</span></div></div>
+</div></section>
+<section id="servis"><div class="wrap"><div class="section-head"><div class="kicker">Apa yang tersedia</div><h2>Perkhidmatan Kami</h2><p>Pilih jenis carian yang anda perlukan</p></div>
+<div class="cards">
+  <article class="card"><div class="ico">CAR</div><h3>Carian Nama</h3><p>Cari maklumat individu menggunakan nama penuh.</p><div class="price">Percuma <small>/ carian pertama</small></div><a href="#semak">Cuba sekarang ↗</a></article>
+  <article class="card"><div class="ico">MK</div><h3>Carian MyKad</h3><p>Semak rekod menggunakan nombor kad pengenalan.</p><div class="price">RM 5 <small>/ setiap carian</small></div><a href="#semak">Cuba sekarang ↗</a></article>
+  <article class="card"><div class="ico">PJ</div><h3>Maklumat Penjaga</h3><p>Akses butiran hubungan penjaga dengan kredit yang mencukupi.</p><div class="price">RM 7 <small>/ akses penuh</small></div><a href="#semak">Cuba sekarang ↗</a></article>
+</div></div></section>
+<section id="cara"><div class="wrap"><div class="section-head"><div class="kicker">Cara penggunaan</div><h3>Tiga langkah mudah.</h3><p>Gunakan maklumat yang anda miliki untuk membuat semakan</p></div>
+<div class="steps"><div class="step"><div class="num">01 / TAIP</div><h3>Masukkan maklumat</h3><p>Taip nama atau nombor MyKad yang ingin disemak.</p></div><div class="step"><div class="num">02 / SEMAK</div><h3>Lihat hasil</h3><p>Maklumat asas dipaparkan serta-merta.</p></div><div class="step"><div class="num">03 / AKSES</div><h3>Buka butiran penuh</h3><p>Gunakan kredit untuk melihat maklumat tambahan.</p></div></div>
+</div></section>
+<section id="semak"><div class="wrap"><div class="lookup"><div class="kicker">Mula Semakan</div><h3>Taip nama atau MyKad di bawah.</h3><p>Sambungkan kepada sistem carian untuk fungsi penuh.</p>
+<form class="searchrow" id="checkForm"><input id="query" type="text" placeholder="Taip nama atau nombor MyKad..." required maxlength="80"><button class="btn" type="submit">SEMAK SEKARANG</button></form>
+<div class="result" id="result" role="status">Demo antara muka sahaja. Sambungkan ke sistem carian sebenar untuk hasil yang tepat.</div>
+<p class="notice">Ini adalah antaramuka demo sahaja. Data sebenar hanya tersedia apabila disambungkan ke pangkalan data yang sah.</p>
+</div></div></section>
+<section id="faq"><div class="wrap"><div class="section-head"><div class="kicker">Soalan Lazim</div><h2>Perkara yang anda perlu tahu.</h2></div>
+<div class="faq">
+<details><summary>Adakah maklumat ini tepat dan terkini?</summary><p>Maklumat dikemaskini secara berkala. Walau bagaimanapun, sila rujuk sumber rasmi untuk pengesahan muktamad.</p></details>
+<details><summary>Berapa kos setiap carian?</summary><p>Carian pertama adalah percuma. Semakan lanjut bermula dari RM 5 hingga RM 7 bergantung pada jenis maklumat yang diakses.</p></details>
+<details><summary>Boleh saya batalkan carian?</summary><p>Sebaik sahaja carian dibuat, kredit akan digunakan. Sila pastikan maklumat yang dimasukkan adalah betul sebelum mengesahkan.</p></details>
+<details><summary>Adakah data saya selamat?</summary><p>Kami tidak menyimpan maklumat peribadi yang dimasukkan. Hanya rekod penggunaan disimpan untuk tujuan pengurusan kredit dan pelan.</p></details>
+</div></div></section>
+<section id="contact"><div class="wrap"><div class="cta"><h2>Mulakan carian anda sekarang.</h2><p>Semak dengan pantas, berurusan dengan yakin.</p><a class="btn" href="#semak">MULA SEKARANG ↗</a></div></div></section>
+</main>
+<footer><div class="wrap foot"><div><a class="brand" href="#">SRC<b>PORTAL</b></a><p>Platform Trace Malaysia. Semak dengan bijak.</p></div><div class="footlinks"><a href="#servis">Perkhidmatan</a><a href="#faq">FAQ</a><a href="#contact">Hubungi</a><a href="#home">Kembali ke atas ↑</a></div><div>© 2026 SRC PORTAL. All rights reserved.</div></div></footer>
+<script>
+document.getElementById('checkForm').addEventListener('submit',function(e){e.preventDefault();const q=document.getElementById('query').value.trim();if(!q)return;document.getElementById('result').style.display='block';});
+</script>
 </body>
 </html>
