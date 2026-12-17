@@ -1,68 +1,411 @@
-<!DOCTYPE html>
-<html lang="ms">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080914">
-<title>SRC PORTAL — Platform Trace Malaysia</title>
-<style>
-:root{--bg:#080914;--panel:#101225;--panel2:#151831;--line:rgba(166,158,255,.15);--text:#f5f4ff;--muted:#a5a6c2;--purple:#9275ff;--cyan:#5fe3e2;--pink:#d77aff}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% 5%,#25204b 0,transparent 36%),radial-gradient(ellipse at 0 45%,#101c38 0,transparent 32%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
-header{position:sticky;top:0;z-index:10;background:rgba(8,9,20,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:10px}.brand img{height:42px;width:auto}.brand span{font-size:20px;font-weight:850;letter-spacing:-.7px;color:var(--text)}.brand b{color:var(--purple)}.links{display:flex;align-items:center;gap:25px;color:#c2c1d8;font-size:13px}.links a:hover{color:white}.navbtn,.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:11px;background:linear-gradient(120deg,#9478ff,#6a63ee);color:white;font-weight:750;font-size:13px;box-shadow:0 8px 28px #7865ff30;border:0;cursor:pointer}.navbtn{padding:10px 16px}.menu{display:none;background:none;border:1px solid var(--line);color:white;border-radius:9px;padding:8px 11px;font-size:19px}
-.hero{padding:105px 0 72px;text-align:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid #8171ff55;background:#8272ff12;border-radius:30px;color:#c9bfff;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}.dot{width:7px;height:7px;background:#70e8c0;border-radius:50%;box-shadow:0 0 12px #70e8c0}.hero h1{font-size:clamp(40px,7vw,70px);line-height:1.04;letter-spacing:-3.6px;max-width:850px;margin:25px auto 20px}.gradient{background:linear-gradient(100deg,#b8a5ff,#72e5e4);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{max-width:650px;margin:0 auto;color:var(--muted);font-size:16px;line-height:1.8}.actions{display:flex;justify-content:center;gap:12px;margin-top:30px;flex-wrap:wrap}.btn.secondary{background:#ffffff08;border:1px solid var(--line);box-shadow:none;color:#e5e3ff}.stats{display:grid;grid-template-columns:repeat(3,1fr);max-width:700px;margin:65px auto 0;border:1px solid var(--line);background:#ffffff06;border-radius:17px;overflow:hidden}.stat{padding:23px 10px}.stat+.stat{border-left:1px solid var(--line)}.stat strong{display:block;font-size:25px;letter-spacing:-1px}.stat span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
-section{padding:76px 0}.section-head{text-align:center;margin:0 auto 38px;max-width:650px}.kicker{color:#a997ff;font-size:11px;font-weight:850;letter-spacing:1.7px;text-transform:uppercase}.section-head h2{font-size:clamp(29px,4vw,43px);letter-spacing:-1.7px;margin:12px 0}.section-head p{color:var(--muted);line-height:1.7;margin:0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{border:1px solid var(--line);background:linear-gradient(145deg,#15172e,#0e1020);border-radius:18px;padding:25px;transition:.2s}.card:hover{transform:translateY(-4px);border-color:#8b78ff88}.ico{width:43px;height:43px;display:grid;place-items:center;border-radius:13px;background:#9275ff1c;color:#c5b8ff;font-size:20px}.card h3{margin:19px 0 8px;font-size:17px}.card p{color:var(--muted);font-size:13px;line-height:1.7;min-height:44px}.price{font-size:25px;font-weight:850;margin:18px 0}.price small{font-size:12px;color:var(--muted);font-weight:500}.card a{color:#b8a8ff;font-size:12px;font-weight:800}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.step{padding:25px;border-left:1px solid #8976ff66;background:linear-gradient(90deg,#8c78ff0c,transparent);border-radius:0 15px 15px 0}.num{font-size:12px;color:#9d8aff;font-weight:900;letter-spacing:1px}.step h3{margin:13px 0 8px}.step p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
-.lookup{max-width:760px;margin:auto;border:1px solid #9c88ff44;border-radius:22px;padding:30px;background:linear-gradient(145deg,#171934,#0d1020);box-shadow:0 20px 70px #0005}.lookup h3{margin:0 0 8px;font-size:22px}.lookup p{margin:0 0 20px;color:var(--muted);font-size:13px;line-height:1.6}.searchrow{display:flex;gap:10px}.searchrow input{min-width:0;flex:1;background:#090b18;border:1px solid var(--line);border-radius:10px;padding:14px;color:white;outline:none}.searchrow input:focus{border-color:#a28fff}.notice{font-size:11px!important;margin-top:14px!important;color:#9294b2!important}.result{display:none;margin-top:17px;padding:14px;border:1px solid #62dfb555;background:#62dfb50c;border-radius:10px;color:#baf5df;font-size:13px;line-height:1.6}
-.faq{max-width:780px;margin:auto}.faq details{border-bottom:1px solid var(--line);padding:19px 3px}.faq summary{cursor:pointer;font-weight:750;font-size:14px;list-style:none}.faq summary:after{content:"+";float:right;color:#a997ff;font-size:19px}.faq details[open] summary:after{content:"−"}.faq p{color:var(--muted);font-size:13px;line-height:1.7;margin-bottom:0}
-.cta{padding:38px;text-align:center;border:1px solid var(--line);border-radius:22px;background:radial-gradient(ellipse at top,#40337c88,transparent 65%),#111329}.cta h2{font-size:30px;margin:0 0 10px}.cta p{color:var(--muted);font-size:13px;margin:0 0 22px}
-footer{border-top:1px solid var(--line);padding:35px 0;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footlinks{display:flex;gap:18px;flex-wrap:wrap}
-@media(max-width:800px){.links{display:none;position:absolute;top:76px;left:0;right:0;padding:20px;background:#0b0d1c;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.links.show{display:flex}.menu{display:block}.navbtn{margin-left:auto}.cards{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}.hero{padding-top:78px}.hero h1{letter-spacing:-2px}.stat strong{font-size:21px}}
-@media(max-width:540px){.wrap{width:min(100% - 28px,1120px)}.cards{grid-template-columns:1fr}.stats{margin-top:45px}.stat{padding:18px 5px}.stat strong{font-size:19px}.stat span{font-size:9px}.searchrow{flex-direction:column}.lookup{padding:22px}.cta{padding:28px 18px}section{padding:58px 0}}
-</style>
-</head>
-<body>
-<header><div class="wrap nav">
-  <a class="brand" href="#">
-    <img src="logo.png" alt="SRC PORTAL">
-    <span>SRC<b>PORTAL</b></span>
-  </a>
-  <nav class="links" id="links"><a href="#home">Home</a><a href="#servis">Services</a><a href="#cara">How it works</a><a href="#semak">Semak</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
-  <a class="navbtn" href="#semak">Semak Sekarang</a><button class="menu" onclick="document.getElementById('links').classList.toggle('show')" aria-label="Buka menu">☰</button>
-</div></header>
-<main>
-<section class="hero" id="home"><div class="wrap">
-  <div class="eyebrow"><span class="dot"></span> PLATFORM TRACE MALAYSIA</div>
-  <h1>Semak dahulu.<br><span class="gradient">Berurusan dengan yakin.</span></h1>
-  <p>Trace nama, MyKad dan maklumat sebelum berurusan. Carian pertama percuma.</p>
-  <div class="actions"><a class="btn" href="#semak">Mula Semakan ↗</a><a class="btn secondary" href="#servis">Lihat Harga</a></div>
-  <div class="stats"><div class="stat"><strong>1,700+</strong><span>Pengguna</span></div><div class="stat"><strong>2,300+</strong><span>Carian</span></div><div class="stat"><strong>RM 5</strong><span>Mula Semakan</span></div></div>
-</div></section>
-<section id="servis"><div class="wrap"><div class="section-head"><div class="kicker">Apa yang tersedia</div><h2>Perkhidmatan Kami</h2><p>Pilih jenis carian yang anda perlukan</p></div>
-<div class="cards">
-  <article class="card"><div class="ico">CAR</div><h3>Carian Nama</h3><p>Cari maklumat individu menggunakan nama penuh.</p><div class="price">Percuma <small>/ carian pertama</small></div><a href="#semak">Cuba sekarang ↗</a></article>
-  <article class="card"><div class="ico">MK</div><h3>Carian MyKad</h3><p>Semak rekod menggunakan nombor kad pengenalan.</p><div class="price">RM 5 <small>/ setiap carian</small></div><a href="#semak">Cuba sekarang ↗</a></article>
-  <article class="card"><div class="ico">PJ</div><h3>Maklumat Penjaga</h3><p>Akses butiran hubungan penjaga dengan kredit yang mencukupi.</p><div class="price">RM 7 <small>/ akses penuh</small></div><a href="#semak">Cuba sekarang ↗</a></article>
-</div></div></section>
-<section id="cara"><div class="wrap"><div class="section-head"><div class="kicker">Cara penggunaan</div><h3>Tiga langkah mudah.</h3><p>Gunakan maklumat yang anda miliki untuk membuat semakan</p></div>
-<div class="steps"><div class="step"><div class="num">01 / TAIP</div><h3>Masukkan maklumat</h3><p>Taip nama atau nombor MyKad yang ingin disemak.</p></div><div class="step"><div class="num">02 / SEMAK</div><h3>Lihat hasil</h3><p>Maklumat asas dipaparkan serta-merta.</p></div><div class="step"><div class="num">03 / AKSES</div><h3>Buka butiran penuh</h3><p>Gunakan kredit untuk melihat maklumat tambahan.</p></div></div>
-</div></section>
-<section id="semak"><div class="wrap"><div class="lookup"><div class="kicker">Mula Semakan</div><h3>Taip nama atau MyKad di bawah.</h3><p>Sambungkan kepada sistem carian untuk fungsi penuh.</p>
-<form class="searchrow" id="checkForm"><input id="query" type="text" placeholder="Taip nama atau nombor MyKad..." required maxlength="80"><button class="btn" type="submit">SEMAK SEKARANG</button></form>
-<div class="result" id="result" role="status">Demo antara muka sahaja. Sambungkan ke sistem carian sebenar untuk hasil yang tepat.</div>
-<p class="notice">Ini adalah antaramuka demo sahaja. Data sebenar hanya tersedia apabila disambungkan ke pangkalan data yang sah.</p>
-</div></div></section>
-<section id="faq"><div class="wrap"><div class="section-head"><div class="kicker">Soalan Lazim</div><h2>Perkara yang anda perlu tahu.</h2></div>
-<div class="faq">
-<details><summary>Adakah maklumat ini tepat dan terkini?</summary><p>Maklumat dikemaskini secara berkala. Walau bagaimanapun, sila rujuk sumber rasmi untuk pengesahan muktamad.</p></details>
-<details><summary>Berapa kos setiap carian?</summary><p>Carian pertama adalah percuma. Semakan lanjut bermula dari RM 5 hingga RM 7 bergantung pada jenis maklumat yang diakses.</p></details>
-<details><summary>Boleh saya batalkan carian?</summary><p>Sebaik sahaja carian dibuat, kredit akan digunakan. Sila pastikan maklumat yang dimasukkan adalah betul sebelum mengesahkan.</p></details>
-<details><summary>Adakah data saya selamat?</summary><p>Kami tidak menyimpan maklumat peribadi yang dimasukkan. Hanya rekod penggunaan disimpan untuk tujuan pengurusan kredit dan pelan.</p></details>
-</div></div></section>
-<section id="contact"><div class="wrap"><div class="cta"><h2>Mulakan carian anda sekarang.</h2><p>Semak dengan pantas, berurusan dengan yakin.</p><a class="btn" href="#semak">MULA SEKARANG ↗</a></div></div></section>
-</main>
-<footer><div class="wrap foot"><div><a class="brand" href="#">SRC<b>PORTAL</b></a><p>Platform Trace Malaysia. Semak dengan bijak.</p></div><div class="footlinks"><a href="#servis">Perkhidmatan</a><a href="#faq">FAQ</a><a href="#contact">Hubungi</a><a href="#home">Kembali ke atas ↑</a></div><div>© 2026 SRC PORTAL. All rights reserved.</div></div></footer>
-<script>
-document.getElementById('checkForm').addEventListener('submit',function(e){e.preventDefault();const q=document.getElementById('query').value.trim();if(!q)return;document.getElementById('result').style.display='block';});
-</script>
-</body>
-</html>
+<!-- === HALAMAN UTAMA === -->
+<div id="page-home" class="page-content">
+  <div class="wrap" style="padding-top:40px;padding-bottom:60px;text-align:center">
+    
+    <!-- Logo + Nama SRC PORTAL -->
+    <div style="margin-bottom:32px">
+      <img src="https://i.postimg.cc/0QGwxq0Y/src-portal-logo.png" alt="SRC PORTAL Logo" style="width:200px;height:auto;margin-bottom:16px">
+      <h1 style="font-size:36px;font-weight:800;letter-spacing:3px;margin:0;color:#fff">SRC PORTAL</h1>
+    </div>
+    
+    <!-- Tagline -->
+    <div style="background:rgba(112,232,192,0.1);color:#70E8C0;display:inline-block;padding:6px 16px;border-radius:20px;font-size:13px;font-weight:600;margin-bottom:24px">
+      PLATFORM OSINT MALAYSIA
+    </div>
+    
+    <h2 style="font-size:clamp(24px,5vw,40px);line-height:1.3;margin-bottom:20px;color:#fff">
+      Semak scammer sebelum<br>
+      <strong>pindahkan duit.</strong>
+    </h2>
+    
+    <p style="font-size:16px;color:#a0a0a0;max-width:550px;margin:0 auto 32px">
+      Trace nama, MyKad dan latar belakang sesiapa saja dalam beberapa minit. Carian pertama percuma. Lepas tu dari RM 3 setiap carian.
+    </p>
+    
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:48px">
+      <a href="#" style="background:#4a6cf7;color:#fff;padding:12px 28px;border-radius:6px;font-size:16px;font-weight:600;text-decoration:none;border:none">SEMAK SEKARANG, PERCUMA →</a>
+      <a href="#" style="background:transparent;color:#fff;padding:12px 28px;border-radius:6px;font-size:16px;font-weight:600;text-decoration:none;border:1px solid #444">LIHAT HARGA</a>
+    </div>
+
+    <!-- Statistik -->
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:600px;margin:0 auto 60px">
+      <div style="background:#1a1a2e;border-radius:8px;padding:20px;text-align:center;border:1px solid #2a2a4e">
+        <p style="font-size:24px;font-weight:700;color:#70E8C0;margin:0">1,700+</p>
+        <p style="font-size:13px;color:#888;margin:8px 0 0">pengguna berdaftar</p>
+      </div>
+      <div style="background:#1a1a2e;border-radius:8px;padding:20px;text-align:center;border:1px solid #2a2a4e">
+        <p style="font-size:24px;font-weight:700;color:#70E8C0;margin:0">2,300+</p>
+        <p style="font-size:13px;color:#888;margin:8px 0 0">carian dijalankan</p>
+      </div>
+      <div style="background:#1a1a2e;border-radius:8px;padding:20px;text-align:center;border:1px solid #2a2a4e">
+        <p style="font-size:24px;font-weight:700;color:#70E8C0;margin:0">RM 3</p>
+        <p style="font-size:13px;color:#888;margin:8px 0 0">mula semakan</p>
+      </div>
+    </div>
+
+    <!-- Apa Boleh Disemak -->
+    <div style="text-align:left;max-width:900px;margin:0 auto 60px">
+      <p style="text-align:center;color:#70E8C0;font-size:13px;margin-bottom:8px">APA BOLEH DISEMAK</p>
+      <h3 style="text-align:center;margin-bottom:32px;font-size:28px;color:#fff">Empat jenis carian.</h3>
+      
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px">
+        <!-- Carian Nama -->
+        <div style="background:#1a1a2e;border-radius:8px;padding:24px;border:1px solid #2a2a4e">
+          <div style="width:40px;height:40px;background:rgba(255,200,50,0.1);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:12px">🔍</div>
+          <h4 style="margin-bottom:4px;color:#fff">Carian Nama</h4>
+          <p style="color:#70E8C0;font-size:14px;font-weight:600;margin-bottom:8px">dari RM 3</p>
+          <p style="font-size:13px;color:#888;margin-bottom:16px">Cari individu dengan nama penuh. Sesuai untuk semak kenalan baru, pembeli atau penjual online.</p>
+          <a href="#" style="color:#70E8C0;font-size:14px;text-decoration:none">Cuba sekarang →</a>
+        </div>
+
+        <!-- Carian MyKad -->
+        <div style="background:#1a1a2e;border-radius:8px;padding:24px;border:1px solid #2a2a4e">
+          <div style="width:40px;height:40px;background:rgba(112,182,255,0.1);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:12px">🪪</div>
+          <h4 style="margin-bottom:4px;color:#fff">Carian MyKad</h4>
+          <p style="color:#70E8C0;font-size:14px;font-weight:600;margin-bottom:8px">dari RM 5</p>
+          <p style="font-size:13px;color:#888;margin-bottom:16px">Semak 12 digit MyKad untuk nama, alamat, telefon, pekerjaan dan maklumat keluarga.</p>
+          <a href="#" style="color:#70E8C0;font-size:14px;text-decoration:none">Cuba sekarang →</a>
+        </div>
+
+        <!-- Detail Profil -->
+        <div style="background:#1a1a2e;border-radius:8px;padding:24px;border:1px solid #2a2a4e">
+          <div style="width:40px;height:40px;background:rgba(112,232,192,0.1);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:12px">👤</div>
+          <h4 style="margin-bottom:4px;color:#fff">Detail Profil</h4>
+          <p style="color:#70E8C0;font-size:14px;font-weight:600;margin-bottom:8px">dari RM 15</p>
+          <p style="font-size:13px;color:#888;margin-bottom:16px">Profil penuh: semua alamat, nombor telefon, pekerjaan dan data berkaitan dalam satu fail.</p>
+          <a href="#" style="color:#70E8C0;font-size:14px;text-decoration:none">Cuba sekarang →</a>
+        </div>
+
+        <!-- Peta Hubungan -->
+        <div style="background:#1a1a2e;border-radius:8px;padding:24px;border:1px solid #2a2a4e">
+          <div style="width:40px;height:40px;background:rgba(182,112,255,0.1);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:12px">🔗</div>
+          <h4 style="margin-bottom:4px;color:#fff">Peta Hubungan</h4>
+          <p style="color:#70E8C0;font-size:14px;font-weight:600;margin-bottom:8px">dari RM 25</p>
+          <p style="font-size:13px;color:#888;margin-bottom:16px">Jejak hubungan kekeluargaan dan kaitan antara merentas beberapa lapisan.</p>
+          <a href="#" style="color:#70E8C0;font-size:14px;text-decoration:none">Cuba sekarang →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cara Guna -->
+    <div style="max-width:700px;margin:0 auto;text-align:left">
+      <p style="text-align:center;color:#70E8C0;font-size:13px;margin-bottom:8px">CARA GUNA</p>
+      <h3 style="text-align:center;margin-bottom:40px;font-size:28px;color:#fff">Tiga langkah je.</h3>
+      
+      <div style="display:flex;flex-direction:column;gap:24px">
+        <div style="display:flex;gap:16px;align-items:flex-start">
+          <span style="width:32px;height:32px;background:#70E8C0;color:#000;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0">1</span>
+          <div>
+            <h4 style="margin-bottom:4px;color:#fff">Daftar akaun</h4>
+            <p style="font-size:14px;color:#888">Masukkan emel & tetapkan kata laluan — percuma!</p>
+          </div>
+        </div>
+        <div style="display:flex;gap:16px;align-items:flex-start">
+          <span style="width:32px;height:32px;background:#70E8C0;color:#000;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0">2</span>
+          <div>
+            <h4 style="margin-bottom:4px;color:#fff">Topup kredit</h4>
+            <p style="font-size:14px;color:#888">Pilih jumlah, bayar melalui reseller atau pindahan bank.</p>
+          </div>
+        </div>
+        <div style="display:flex;gap:16px;align-items:flex-start">
+          <span style="width:32px;height:32px;background:#70E8C0;color:#000;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0">3</span>
+          <div>
+            <h4 style="margin-bottom:4px;color:#fff">Mula cari</h4>
+            <p style="font-size:14px;color:#888">Masukkan nama atau nombor MyKad, semak keputusan serta-merta.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<!-- === HALAMAN TETAPAN === -->
+<div id="page-settings" class="page-content hidden">
+  <div class="wrap">
+    <div class="section-header">
+      <p class="section-tag">AKAUN</p>
+      <h2>Tetapan</h2>
+      <p class="subtitle">Uruskan tetapan akaun dan keutamaan anda</p>
+    </div>
+
+    <!-- Notifikasi -->
+    <div class="card" style="margin-bottom:16px">
+      <h4 style="margin-bottom:12px;display:flex;align-items:center;gap:8px">
+        <span>🔔</span> Notifikasi
+      </h4>
+      <label style="display:flex;align-items:center;gap:10px;cursor:pointer">
+        <input type="checkbox" checked>
+        <span>Notifikasi Emel</span>
+      </label>
+      <p class="hint">Terima emel untuk kemas kini akaun dan notifikasi</p>
+    </div>
+
+    <!-- Paparan -->
+    <div class="card" style="margin-bottom:16px">
+      <h4 style="margin-bottom:12px;display:flex;align-items:center;gap:8px">
+        <span>✨</span> Paparan
+      </h4>
+      <div style="display:flex;align-items:center;gap:10px">
+        <label>Mod Gelap</label>
+        <input type="checkbox" style="margin-left:auto">
+      </div>
+      <p class="hint">Tukar antara mod terang dan gelap</p>
+    </div>
+
+    <!-- Bahasa -->
+    <div class="card" style="margin-bottom:16px">
+      <h4 style="margin-bottom:12px;display:flex;align-items:center;gap:8px">
+        <span>🌐</span> Bahasa
+      </h4>
+      <select style="width:100%;padding:10px;border-radius:6px;border:1px solid var(--line);background:#090b18;color:white">
+        <option selected>Bahasa Melayu</option>
+        <option>English</option>
+      </select>
+      <p class="hint">Bahasa dalam akaun ditetapkan</p>
+    </div>
+
+    <!-- Zon Bahaya -->
+    <div class="card" style="border-color:#ff4d4f;background:rgba(255,77,79,0.05)">
+      <h4 style="margin-bottom:8px;color:#ff4d4f">Zon Bahaya</h4>
+      <p class="hint" style="color:#ff9e9e;margin-bottom:12px">Tindakan ini tidak boleh dibatalkan. Sila berhati-hati.</p>
+      <button style="background:#ff4d4f;color:white;border:none;padding:10px 20px;border-radius:6px;cursor:pointer">PADAM AKAUN</button>
+    </div>
+  </div>
+</div>
+<!-- === HALAMAN JADI RESELLER === -->
+<div id="page-become-reseller" class="page-content hidden">
+  <div class="wrap">
+    <div class="section-header">
+      <p class="section-tag">RESELLER</p>
+      <h2>Jadi Reseller</h2>
+      <p class="subtitle">Daftar jadi reseller & mula buat duit</p>
+    </div>
+
+    <!-- Manfaat Reseller -->
+    <div class="card" style="margin-bottom:24px">
+      <h4 style="margin-bottom:16px">⭐ Reseller Benefits</h4>
+      <ul style="margin-bottom:16px;line-height:1.8">
+        <li>🔹 Topup 2x ganda — Setiap kali topup, korang dapat 2x kredit dari amount asal</li>
+        <li>🔹 Wajib aktif — Minimum sebulan untuk maintain status reseller</li>
+      </ul>
+      <div style="background:#ffffff08;border:1px solid var(--line);border-radius:6px;padding:10px 14px">
+        <span>Yuran Reseller:</span>
+        <strong style="color:var(--accent)">RM0</strong>
+        <small>(one time payment)</small>
+      </div>
+    </div>
+
+    <!-- Borang Permohonan -->
+    <div class="card">
+      <h4 style="margin-bottom:16px">Borang Permohonan</h4>
+      
+      <label>Nama Penuh *</label>
+      <input type="text" placeholder="Nama seperti dalam MyKad" style="margin-bottom:12px">
+      
+      <label>No. Telefon *</label>
+      <input type="tel" placeholder="0123456789" style="margin-bottom:12px">
+      
+      <label>Emel *</label>
+      <input type="email" placeholder="emel@contoh.com" style="margin-bottom:12px">
+      
+      <label>Kenapa kau nak jadi reseller? *</label>
+      <textarea placeholder="Cerita sikit pasal minat & pengalaman kau..." style="height:100px;margin-bottom:16px"></textarea>
+      
+      <h5 style="margin-bottom:12px">PAYMENT YURAN RM 0</h5>
+      <label>Cara Bayar *</label>
+      <select style="width:100%;padding:10px;border-radius:6px;border:1px solid var(--line);background:#090b18;color:white;margin-bottom:12px">
+        <option value="">Pilih cara...</option>
+        <option value="tng">Touch 'n Go</option>
+        <option value="bank">Pindahan Bank</option>
+      </select>
+      
+      <label>Upload Payment Proof (optional)</label>
+      <input type="file" style="margin-bottom:20px">
+      
+      <button class="btn primary" style="width:100%">SUBMIT APPLICATION</button>
+    </div>
+  </div>
+</div>
+<!-- === HALAMAN MAKLUM BALAS === -->
+<div id="page-feedback" class="page-content hidden">
+  <div class="wrap">
+    <div class="section-header">
+      <p class="section-tag">SOKONGAN</p>
+      <h2>Maklum Balas</h2>
+      <p class="subtitle">Kongsi pendapat, cadangan, atau laporan anda tentang platform ini</p>
+    </div>
+
+    <div class="card">
+      <label>Subjek *</label>
+      <input type="text" placeholder="Contoh: Cadangan fitur baru, Laporan bug, dll." style="margin-bottom:16px">
+      
+      <label>Mesej *</label>
+      <textarea placeholder="Tulis maklum balas anda di sini..." style="height:140px;margin-bottom:20px"></textarea>
+      
+      <button class="btn primary" style="width:100%">HANTAR MAKLUM BALAS</button>
+    </div>
+  </div>
+</div>
+<!-- === HALAMAN LAPOR SCAMMER === -->
+<div id="page-report-scam" class="page-content hidden">
+  <div class="wrap">
+    <div class="section-header" style="display:flex;justify-content:space-between;align-items:flex-start">
+      <div>
+        <p class="section-tag">SOKONGAN</p>
+        <h2>Lapor Scammer</h2>
+        <p class="subtitle">Maklumkan tentang penipu untuk kebaikan komuniti</p>
+      </div>
+      <span style="background:rgba(255,170,0,0.15);color:#ffaa00;padding:4px 10px;border-radius:12px;font-size:12px;font-weight:600">10 KREDIT</span>
+    </div>
+
+    <div class="card">
+      <label>Nama / Gelaran Penipu *</label>
+      <input type="text" placeholder="Contoh: Ali Bin Abu" style="margin-bottom:12px">
+      
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
+        <div>
+          <label>No. Telefon</label>
+          <input type="tel" placeholder="0123456789">
+        </div>
+        <div>
+          <label>Platform</label>
+          <input type="text" placeholder="Contoh: WhatsApp, Facebook">
+        </div>
+      </div>
+      
+      <label>Akaun Bank (pisah koma)</label>
+      <input type="text" placeholder="Contoh: MAYBANK 123456789, CIMB 987654321" style="margin-bottom:12px">
+      
+      <label>Penerangan Kejadian *</label>
+      <textarea placeholder="Terangkan bagaimana penipuan ini berlaku..." style="height:100px;margin-bottom:20px"></textarea>
+      
+      <button class="btn primary" style="width:100%">HANTAR LAPORAN</button>
+    </div>
+  </div>
+</div>
+<!-- === HALAMAN NOTIFIKASI === -->
+<div id="page-notifications" class="page-content hidden">
+  <div class="wrap">
+    <div class="section-header" style="display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <p class="section-tag">AKAUN</p>
+        <h2>Notifikasi</h2>
+        <p class="subtitle">1 belum dibaca</p>
+      </div>
+      <button class="btn small">TANDAKAN SEMUA DIBACA</button>
+    </div>
+
+    <div style="margin-top:16px">
+      <!-- Item Notifikasi -->
+      <div class="card" style="display:flex;align-items:flex-start;gap:12px;margin-bottom:10px">
+        <input type="radio" name="notif" style="margin-top:4px">
+        <div style="flex:1">
+          <p style="font-weight:600;margin-bottom:4px">Log masuk dari peranti baru</p>
+          <p class="hint">Akaun anda telah masuk dari Android/Chrome (109.146.190.133). Klik untuk butiran anda, tukar kata laluan jika bukan anda.</p>
+        </div>
+        <small style="color:var(--muted)">Baru</small>
+      </div>
+      
+      <!-- Kosong / Tiada notifikasi lain -->
+    </div>
+  </div>
+</div>
+<!-- === HALAMAN PROGRAM RUJUKAN === -->
+<div id="page-referral" class="page-content hidden">
+  <div class="wrap">
+    <div class="section-header">
+      <p class="section-tag">AKAUN</p>
+      <h2>Program Rujukan</h2>
+      <p class="subtitle">Jemput rakan dan dapatkan kredit percuma</p>
+    </div>
+
+    <!-- Kod & Pautan Rujukan -->
+    <div class="card" style="margin-bottom:20px">
+      <h4 style="margin-bottom:10px">Kod Rujukan Anda</h4>
+      <div style="display:flex;align-items:center;gap:8px;background:#ffffff08;border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin-bottom:16px">
+        <strong style="font-size:18px;letter-spacing:2px">IPANF600</strong>
+        <button class="btn small" style="margin-left:auto;padding:4px 8px">📋</button>
+        <button class="btn small" style="padding:4px 8px">🔗</button>
+      </div>
+      
+      <label>Pautan Rujukan</label>
+      <div style="display:flex;align-items:center;gap:8px">
+        <input type="text" value="https://synthera.vercel.app/register?ref=IPANF600" readonly style="flex:1">
+        <button class="btn small">📋</button>
+      </div>
+    </div>
+
+    <!-- Statistik -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px">
+      <div class="card" style="text-align:center">
+        <p style="font-size:13px;color:var(--muted);margin-bottom:4px">👥 Rakan Dirujuk</p>
+        <p style="font-size:24px;font-weight:700">0</p>
+        <small class="hint">Pasukan: 0 orang</small>
+      </div>
+      <div class="card" style="text-align:center">
+        <p style="font-size:13px;color:var(--muted);margin-bottom:4px">🎁 Bonus Diperolehi</p>
+        <p style="font-size:24px;font-weight:700;color:var(--accent)">RM 0.00</p>
+      </div>
+    </div>
+
+    <!-- Senarai Rakan Dirujuk -->
+    <div class="card" style="text-align:center;padding:30px 20px;margin-bottom:20px">
+      <div style="font-size:32px;margin-bottom:10px">👥</div>
+      <p style="color:var(--muted)">Belum ada rakan yang dirujuk</p>
+      <p class="hint">Kongsi kod anda untuk mula mendapat kredit</p>
+    </div>
+
+    <!-- Cara Berfungsi -->
+    <div class="card">
+      <h4 style="margin-bottom:14px">📋 Cara Program Rujukan Berfungsi</h4>
+      <ul style="line-height:2">
+        <li>① Kongsi kod rujukan anda dengan rakan</li>
+        <li>② Rakan mendaftar menggunakan pautan rujukan anda</li>
+        <li>③ Anda mendapat <strong>RM5.00</strong> kredit percuma dan rakan mendapat <strong>RM3.00</strong> kredit percuma</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<!-- === HALAMAN SEJARAH TRANSAKSI === -->
+<div id="page-transactions" class="page-content hidden">
+  <div class="wrap">
+    <div class="section-header" style="display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <p class="section-tag">KEWANGAN</p>
+        <h2>Sejarah Transaksi</h2>
+        <p class="subtitle">Sejarah top up, pindahan kredit, dan langganan</p>
+      </div>
+      <select style="padding:6px 10px;border-radius:6px;border:1px solid var(--line);background:#090b18;color:white;font-size:13px">
+        <option>Semua Jenis</option>
+        <option>Top Up</option>
+        <option>Pindahan</option>
+        <option>Langganan</option>
+      </select>
+    </div>
+
+    <div style="margin-top:16px;border:1px solid var(--line);border-radius:8px;overflow:hidden">
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;background:#ffffff08;padding:8px 12px;font-weight:600;font-size:13px;color:var(--muted)">
+        <span>Jenis</span>
+        <span>Jumlah</span>
+        <span>Status</span>
+        <span>Tarikh</span>
+      </div>
+      <div style="padding:30px;text-align:center;color:var(--muted)">
+        Tiada data
+      </div>
+    </div>
+  </div>
+</div>
+<!-- === HALAMAN LANGGANAN SAYA === -->
+<div id="page-my-plan" class="page-content hidden">
+  <div class="wrap">
+    <div class="section-header" style="display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <p class="section-tag">KEWANGAN</p>
+        <h2>Langganan Saya</h2>
+        <p class="subtitle">Urus dan lihat status langganan anda</p>
+      </div>
+      <button class="btn small">LANGGANAN SEKARANG</button>
+    </div>
+
+    <div class="card" style="text-ali
